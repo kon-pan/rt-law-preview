@@ -1,0 +1,19 @@
+
+// Global styles
+@import 'reset';
+
+// Variables & Mixins
+@import 'fonts';
+@import 'variables';
+@import 'mixins';
+@import 'globals';
+@import 'typography';
+
+// Components / Sections
+@import 'components/header';
+@import 'components/footer';
+@import 'components/sidemenu';
+@import 'components/hero';
+@import 'components/card';
+@import 'components/button';
+@import 'components/accordion';

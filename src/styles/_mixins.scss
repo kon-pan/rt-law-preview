@@ -1,0 +1,22 @@
+@mixin icon($path, $size: 1rem) {
+  content: '';
+  display: inline-block;
+  width: $size;
+  height: $size;
+  background-image: url($path);
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-position: center;
+}
+
+@mixin screen($breakpoint) {
+  $value: map-get($breakpoints, $breakpoint);
+
+  @if $value == null {
+    @error "Breakpoint '#{$breakpoint}' does not exist in \$breakpoints map.";
+  }
+
+  @media (min-width: $value) {
+    @content;
+  }
+}

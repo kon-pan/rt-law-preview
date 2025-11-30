@@ -1,0 +1,108 @@
+.full-screen-hero-wrapper {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-attachment: scroll; // mobile safe
+  position: relative;
+  overflow: hidden;
+
+  picture,
+  picture > img.hero-bg,
+  > img.hero-bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -1;
+    display: block;
+  }
+
+  @include screen(md) {
+    background-attachment: fixed; // desktop only
+  }
+
+  // Overlay
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.65);
+    z-index: 1;
+  }
+
+  .full-screen-hero {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+
+    .hero-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: rem(16);
+    }
+
+    .hero-subtitle {
+      font-size: rem(18);
+      letter-spacing: rem(2);
+    }
+
+    .hero-title {
+      font-size: rem(40);
+      letter-spacing: rem(1);
+
+      @include screen(md) {
+        font-size: rem(64);
+      }
+
+      @include screen(lg) {
+        font-size: rem(76);
+      }
+    }
+  }
+
+  .chevron-down {
+    @include icon($icon-chevron-down, 1.5rem);
+    position: absolute;
+    bottom: rem(40);
+    left: 50%;
+    padding: 0.5rem;
+    // animation: bounce 4s infinite ease-in-out;
+    transform: translateX(-50%);
+
+    // &:hover {
+    //   animation-play-state: paused;
+    // }
+  }
+
+  // Ensure all children sit above overlay
+  > * {
+    position: relative;
+    z-index: 2;
+  }
+}
+
+@keyframes bounce {
+  0% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(6px);
+  }
+  50% {
+    transform: translateY(0);
+  }
+  70% {
+    transform: translateY(6px);
+  }
+  100% {
+    transform: translateY(0);
+  }
+}

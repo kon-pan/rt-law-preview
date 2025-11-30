@@ -1,0 +1,70 @@
+header {
+  width: 100%;
+  padding: 1rem 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  transition: all 200ms ease-in;
+
+  &.scrolled {
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(8px);
+  }
+
+  .inner {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  .logo-text {
+    font-size: 1.5rem;
+    font-weight: 600;
+    padding: 0 1rem;
+  }
+  .right-side {
+    display: flex;
+    gap: 2rem;
+
+    .lang-switch {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      display: none;
+
+      @include screen(md) {
+        display: flex;
+      }
+
+      a {
+        font-weight: 300;
+
+        &.active {
+          font-weight: 600;
+          text-decoration: underline;
+        }
+      }
+    }
+  }
+
+  .hamburger {
+    &::before {
+      @include icon($icon-hamburger, 3rem);
+
+      @include screen(md) {
+        height: 3.5rem;
+        width: 3.5rem;
+      }
+    }
+
+    padding: 0 1rem;
+    background: none;
+    border: none;
+
+    &:hover {
+      cursor: pointer;
+    }
+  }
+}

@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="fr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Cabinet d’Avocats — Services Juridiques Professionnels</title>
+    <link rel="stylesheet" href="/src/styles/main.scss" />
+    <link
+      rel="preload"
+      href="/assets/NotoSans-VariableFont_wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="/assets/NotoSans-VariableFont_wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+  </head>
+
+  <body>
+    <load src="/src/partials/header.html" />
+    <load src="/src/partials/sidemenu-fr.html" />
+
+    <div class="full-screen-hero-wrapper" id="homepage-landing">
+      <img
+        src="/src/assets/img/office-bg.jpg"
+        alt=""
+        class="hero-bg"
+        fetchpriority="high"
+      />
+
+      <section class="full-screen-hero content-width">
+        <div class="hero-inner">
+          <p class="hero-subtitle">NOUS SOMMES NÉS POUR ÊTRE</p>
+          <h1 class="hero-title">NÉGOCIATEURS</h1>
+        </div>
+
+        <a href="#homepage-cards" class="chevron-down"></a>
+      </section>
+    </div>
+
+    <!-- THIS SECTION IS USED FOR TESTING PURPOSES AND MAY BE REMOVED -->
+    <section id="homepage-cards" class="content-section content-width">
+      <div class="card card-intro">
+        <h5>Bienvenue chez</h5>
+        <h2>Placeholder Name Law</h2>
+      </div>
+
+      <div class="card image-left">
+        <div class="card-image">
+          <img src="/src/assets/img/portrait.jpg" alt="Image portrait" />
+        </div>
+        <div class="card-content">
+          <h3>Avocats en Droit de la Famille</h3>
+          <p>
+            Nos avocats exercent exclusivement en droit de la famille.
+            Rencontrez l’équipe juridique qui peut vous aider à protéger vos
+            droits durant les transitions importantes et les défis inattendus de
+            la vie.
+          </p>
+          <a href="/team" class="button">En savoir plus</a>
+        </div>
+      </div>
+
+      <div class="card image-right">
+        <div class="card-image">
+          <img src="/src/assets/img/services.jpg" alt="Image services" />
+        </div>
+        <div class="card-content">
+          <h3>Service Complet</h3>
+          <p>
+            Notre cabinet offre une large gamme de services juridiques en droit
+            de la famille. Découvrez comment nous pouvons vous aider à protéger
+            votre famille et vos finances lorsque vous en avez le plus besoin.
+          </p>
+          <a href="/services" class="button">En savoir plus</a>
+        </div>
+      </div>
+
+      <div class="card image-left">
+        <div class="card-image">
+          <img src="/src/assets/img/about-us.jpg" alt="Image à propos" />
+        </div>
+        <div class="card-content">
+          <h3>Leader de Confiance</h3>
+          <p>
+            Notre cabinet est un leader reconnu et respecté en droit de la
+            famille. Découvrez ce qui nous distingue et pourquoi nous pourrions
+            être le bon choix pour votre situation.
+          </p>
+          <a href="/about" class="button">En savoir plus</a>
+        </div>
+      </div>
+    </section>
+
+    <load src="/src/partials/footer-fr.html" />
+    <script type="module" src="/src/js/main.js"></script>
+  </body>
+</html>

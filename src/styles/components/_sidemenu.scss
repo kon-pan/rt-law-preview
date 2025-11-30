@@ -1,0 +1,104 @@
+.side-menu {
+  // MOBILE DEFAULT (full screen)
+  position: fixed;
+  top: 0;
+  right: -100%; // fully hidden off-screen
+  width: 100%; // full width on mobile
+  height: 100%;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #000;
+  // padding: rem(40) rem(30);
+  transition: right 0.35s ease;
+  z-index: 2000;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  &.open {
+    right: 0;
+  }
+
+  .lang-switch {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+
+    @include screen(md) {
+      display: none;
+    }
+
+    a {
+      font-weight: 300;
+      font-size: rem(20);
+
+      &.active {
+        font-weight: 600;
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .menu-content ul {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    margin: 4rem 0;
+
+    li a {
+      font-size: rem(24);
+      letter-spacing: 5px;
+    }
+  }
+
+  .close-btn {
+    &::before {
+      @include icon($icon-x-mark, 3rem);
+
+      @include screen(md) {
+        height: 3.5rem;
+        width: 3.5rem;
+      }
+    }
+
+    align-self: end;
+    padding: 1rem;
+    background: none;
+    border: none;
+
+    &:hover {
+      cursor: pointer;
+    }
+  }
+
+  // DESKTOP VERSION (panel)
+  @include screen(md) {
+    width: 480px; // desktop panel width
+    right: -500px; // hide panel
+
+    &.open {
+      right: 0;
+    }
+  }
+}
+
+#menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  background: rgba(0, 0, 0, 0.2);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  z-index: 1500;
+}
+
+#menu-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}

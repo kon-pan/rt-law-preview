@@ -1,0 +1,78 @@
+.accordion {
+  width: 100%;
+  margin-bottom: 6rem;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+
+  &.accordion-double {
+    @include screen(lg) {
+      // normal 2-column grid
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    // If the last item is alone (odd number of items),
+    // make it span both columns and center it.
+    @include screen(lg) {
+      .accordion-item:last-child:nth-child(odd) {
+        grid-column: 1 / -1; // span both columns
+        max-width: 50%; // or a fixed value like rem(500)
+        justify-self: center; // center in the full-width track
+      }
+    }
+  }
+
+  .accordion-item {
+    background-color: $color-black-light;
+    padding: 1rem 2rem;
+    border-radius: rem(6);
+    box-shadow: 6px 6px 20px rgba(175, 175, 175, 0.1);
+
+    .accordion-header {
+      width: 100%;
+      background: none;
+      border: none;
+      padding: 0;
+      font-size: rem(14);
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      cursor: pointer;
+      text-align: left;
+      color: #000;
+      gap: 1rem;
+
+      .chevron {
+        @include icon($icon-chevron-down, 1.5rem);
+        transition: transform 0.3s ease;
+        display: inline-block;
+        min-width: 1.5rem;
+
+        @include screen(md) {
+          height: 2rem;
+          width: 2rem;
+        }
+      }
+
+      &.active .chevron {
+        transform: rotate(180deg);
+      }
+    }
+
+    .accordion-content {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.35s ease;
+      padding-right: 1rem;
+
+      p {
+        padding: 0;
+      }
+    }
+
+    &.open .accordion-content {
+      padding-top: 0.5rem;
+    }
+  }
+}

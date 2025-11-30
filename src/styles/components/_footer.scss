@@ -1,0 +1,22 @@
+footer.site-footer {
+  margin-top: 3rem;
+  background-color: black;
+  display: flex;
+  flex-direction: column;
+  align-content: center;
+  align-items: center;
+  padding-top: 3rem;
+  padding-bottom: 1rem;
+  gap: 2rem;
+
+  ul {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+
+    li a {
+      font-size: rem(20);
+      letter-spacing: 2px;
+    }
+  }
+}
